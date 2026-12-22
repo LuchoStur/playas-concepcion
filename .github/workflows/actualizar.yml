@@ -1,0 +1,32 @@
+name: Actualizar pronóstico
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  schedule:
+    # Horas UTC (Argentina = UTC-3)
+    - cron: "7 10,22 * * 1-4"   # lun a jue: 07:07 y 19:07
+    - cron: "7 10,18 * * 5,6,0" # vie a dom: 07:07 y 15:07
+    - cron: "7 2 * * 6,0,1"     # vie a dom: 23:07
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node actualizar.mjs
+      - run: mkdir _site && cp index.html data.json manifest.webmanifest _site/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - uses: actions/deploy-pages@v4
