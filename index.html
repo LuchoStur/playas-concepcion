@@ -23,7 +23,8 @@ button{font:inherit;color:var(--tx);cursor:pointer}
 .bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:currentColor}
 .g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.g div{background:var(--bg);border-radius:10px;padding:8px}.g b{display:block;font-size:17px}
 input[type=number]{font:inherit;width:84px;background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:6px}
-svg{width:100%;height:auto;display:block}svg text{fill:var(--mu);font-size:16px}
+svg{width:100%;max-width:520px;height:auto;display:block;margin:8px auto}svg text{fill:var(--mu);font-size:11px}svg text.eje{fill:var(--tx);font-weight:700}
+.alt{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}.alt button{background:var(--bg);border:2px solid transparent;border-radius:10px;padding:5px 2px}.alt button.sel{border-color:var(--rio)}.alt span,.alt b{display:block}
 a{color:var(--rio)}
 nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:none;border:0;padding:0;margin:0 0 10px}
 nav button{border:2px solid var(--rio);background:var(--card);color:var(--rio);border-radius:12px;padding:9px 2px;font-size:13px;font-weight:600;box-shadow:0 3px 0 var(--rio);min-height:62px}
@@ -45,7 +46,7 @@ table{width:100%;border-collapse:collapse;font-size:13px;text-align:center}th,td
 <section id="t-playas"><div id="playas"></div></section>
 <section id="t-clima" hidden><div id="clima"></div></section>
 <section id="t-rio" hidden>
- <div class="card"><strong>Río en Concepción</strong><div class="mu">Línea: estimado. Franja: rango probable.</div><div id="graf"></div></div>
+ <div class="card"><strong>Río en Concepción</strong><div class="mu">Línea: altura estimada en metros. Franja: rango probable. Tocá una fecha para verla.</div><div id="graf"></div><div class="alt" id="alturas"></div></div>
  <div class="card"><div class="row"><label for="rio">Probar otra altura para este día (m)</label><input id="rio" type="number" step="0.05"></div><div class="mu" id="rionota"></div></div>
 </section>
 <section id="t-fuentes" hidden>
@@ -80,15 +81,19 @@ const F=(f,o)=>new Date(f+"T12:00:00").toLocaleDateString("es-AR",o);
 const corto=f=>F(f,{weekday:"short",day:"numeric"});
 const dato=(t,v)=>{const x=el("div");x.append(el("span","mu",t),el("b",null,v));return x};
 function grafico(){
- const N=D.dias.length,W=600,T=18,A=200,min=3.4,max=6.6,x=i=>48+i*(W-68)/Math.max(1,N-1),y=v=>T+(max-v)/(max-min)*(A-T);
- let s=`<svg viewBox="0 0 ${W} 224" role="img" aria-label="Altura estimada del río por día">`;
- const linea=(v,c,t)=>s+=`<line x1="48" x2="${W-20}" y1="${y(v)}" y2="${y(v)}" stroke="var(${c})" stroke-dasharray="5 4"/><text x="52" y="${y(v)-4}">${t} ${m(v)}</text>`;
- linea(6.3,"--no","Evacuación");linea(5.3,"--mid","Alerta");linea(5,"--sand","Cambacuá sin playa");
+ const N=D.dias.length,W=380,L=46,R=10,T=26,A=236,dm=f=>f.slice(8,10)+"/"+f.slice(5,7);
+ const min=Math.floor((Math.min(...D.dias.map(d=>+d.desde||+d.rio))-.2)*2)/2,max=Math.ceil(Math.max(6.4,...D.dias.map(d=>+d.hasta||+d.rio))*2)/2;
+ const x=i=>L+8+i*(W-L-R-16)/Math.max(1,N-1),y=v=>T+(max-v)/(max-min)*(A-T);
+ let s=`<svg viewBox="0 0 ${W} 300" role="img" aria-label="Altura del río en metros según la fecha"><text x="2" y="12" class="eje">Altura (metros)</text>`;
+ for(let v=min;v<=max+.01;v+=.5)s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-5}" y="${y(v)+4}" text-anchor="end">${v.toFixed(1).replace(".",",")} m</text>`;
  const hi=D.dias.map((d,i)=>x(i)+","+y(+d.hasta||+d.rio)),lo=D.dias.map((d,i)=>x(i)+","+y(+d.desde||+d.rio)).reverse();
- s+=`<polygon points="${hi.concat(lo).join(" ")}" fill="var(--rio)" opacity=".18"/><polyline points="${D.dias.map((d,i)=>x(i)+","+y(+d.rio)).join(" ")}" fill="none" stroke="var(--rio)" stroke-width="3"/>`;
- D.dias.forEach((d,i)=>{s+=`<circle cx="${x(i)}" cy="${y(+d.rio)}" r="${i==sel?6:3}" fill="var(--rio)"/><text x="${x(i)}" y="219" text-anchor="middle">${+d.fecha.slice(8)}</text>`});
- [4,5,6].forEach(v=>s+=`<text x="2" y="${y(v)+4}">${v} m</text>`);
- $("graf").innerHTML=s+"</svg>"}
+ s+=`<polygon points="${hi.concat(lo).join(" ")}" fill="var(--rio)" opacity=".18"/>`;
+ [[6.3,"--no","Evacuación"],[5.3,"--mid","Alerta"],[5,"--sand","Cambacuá sin playa"]].forEach(([v,c,t])=>s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(${c})" stroke-width="1.5" stroke-dasharray="5 4"/><text x="${v==5?W-R-2:L+4}" y="${v==5?y(v)+13:y(v)-4}" text-anchor="${v==5?"end":"start"}">${t} ${m(v)} m</text>`);
+ s+=`<polyline points="${D.dias.map((d,i)=>x(i)+","+y(+d.rio)).join(" ")}" fill="none" stroke="var(--rio)" stroke-width="3"/>`;
+ D.dias.forEach((d,i)=>{s+=`<circle cx="${x(i)}" cy="${y(+d.rio)}" r="${i==sel?6:3}" fill="var(--rio)"/><text transform="translate(${x(i)+4},${A+8}) rotate(-90)" text-anchor="end"${i==sel?' class="eje"':""}>${dm(d.fecha)}</text>`});
+ s+=`<text x="${(L+W)/2}" y="297" text-anchor="middle" class="eje">Fecha (día/mes)</text>`;
+ $("graf").innerHTML=s+"</svg>";
+ $("alturas").replaceChildren(...D.dias.map((d,i)=>{const b=el("button",i==sel?"sel":null);b.append(el("span","mu",dm(d.fecha)),el("b",null,m(+d.rio)+" m"));b.onclick=()=>{sel=i;draw()};return b}))}
 function draw(){
  if(!D||!D.dias){$("upd").textContent="Todavía no hay datos cargados.";return}
  $("upd").textContent="Datos del "+D.actualizado+(D.auto?" · se actualiza solo":" · carga manual")+(D.iso&&Date.now()-Date.parse(D.iso)>864e5?" · ⚠️ datos de más de un día":"");
