@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Playas de Concepción</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏖️</text></svg>">
 <meta name="theme-color" content="#0b4f68"><link rel="manifest" href="manifest.webmanifest">
 <meta name="claude:search" content="Índice de playa que combina la altura del río con el clima. Muestra el pronóstico por día y por playa, un gráfico del río y enlaces a las fuentes, para decidir cuándo ir.">
 <style>
-:root{--bg:#eef4f6;--card:#fff;--tx:#10242e;--mu:#587080;--line:#d5e2e8;--rio:#0e6f8c;--sand:#f2c46d;--ok:#1b7a49;--mid:#955f00;--no:#b5342b;--hero1:#0b4f68;--hero2:#1288a3}
-@media (prefers-color-scheme:dark){:root{--bg:#0c161b;--card:#14232b;--tx:#e6f1f5;--mu:#93abb8;--line:#24404d;--rio:#4cc3e0;--ok:#54d193;--mid:#e8ab45;--no:#f5837a;--hero1:#0a3546;--hero2:#0f5f74}}
+:root{--bg:#eef4f6;--card:#fff;--tx:#10242e;--mu:#587080;--camba:#9a7400;--line:#d5e2e8;--rio:#0e6f8c;--ok:#1b7a49;--mid:#955f00;--no:#b5342b;--hero1:#0b4f68;--hero2:#1288a3}
+@media (prefers-color-scheme:dark){:root{--bg:#0c161b;--card:#14232b;--tx:#e6f1f5;--mu:#93abb8;--camba:#f2c46d;--line:#24404d;--rio:#4cc3e0;--ok:#54d193;--mid:#e8ab45;--no:#f5837a;--hero1:#0a3546;--hero2:#0f5f74}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,sans-serif}
 header{background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;padding:18px 16px 40px}
 .w{max-width:660px;margin:auto}h1{font-size:22px;margin:0}header .s{opacity:.85;font-size:13px}
@@ -23,34 +24,36 @@ button{font:inherit;color:var(--tx);cursor:pointer}
 .bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:currentColor}
 .g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.g div{background:var(--bg);border-radius:10px;padding:8px}.g b{display:block;font-size:17px}
 input[type=number]{font:inherit;width:84px;background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:6px}
-svg{width:100%;max-width:520px;height:auto;display:block;margin:8px auto}svg text{fill:var(--mu);font-size:11px}svg text.eje{fill:var(--tx);font-weight:700}
+svg{width:100%;max-width:520px;height:auto;display:block;margin:8px auto}svg text{fill:var(--mu);font-size:13px}svg text.eje{fill:var(--tx);font-weight:700}
 .alt{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}.alt button{background:var(--bg);border:2px solid transparent;border-radius:10px;padding:5px 2px}.alt button.sel{border-color:var(--rio)}.alt span,.alt b{display:block}
 a{color:var(--rio)}
 nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:none;border:0;padding:0;margin:0 0 10px}
-nav button{border:2px solid var(--rio);background:var(--card);color:var(--rio);border-radius:12px;padding:9px 2px;font-size:13px;font-weight:600;box-shadow:0 3px 0 var(--rio);min-height:62px}
+nav button{border:2px solid var(--rio);background:var(--card);color:var(--rio);border-radius:12px;padding:9px 2px;font-size:13px;font-weight:600;box-shadow:0 3px 0 var(--rio);min-height:58px}
 nav button span{display:block;font-size:22px;line-height:1.2}
 nav button[aria-selected=true]{background:var(--rio);color:var(--card);transform:translateY(2px);box-shadow:0 1px 0 var(--rio)}
-.aviso{border:2px solid var(--mid);font-size:13px}.aviso strong{display:block;font-size:15px;color:var(--mid)}
-.sw{display:flex;gap:6px;margin-top:10px}.sw button{color:#fff;background:#ffffff1f;border:1px solid #ffffff66;border-radius:999px;padding:5px 12px;font-size:13px}.sw button[aria-pressed=true]{background:#fff;color:#0b4f68;font-weight:600}
-table{width:100%;border-collapse:collapse;font-size:13px;text-align:center}th,td{padding:7px 2px;border-bottom:1px solid var(--line)}th{color:var(--mu);font-weight:500}td:first-child,th:first-child{text-align:left}
-.dot{display:inline-block;width:24px;line-height:24px;border-radius:50%;border:2px solid currentColor;font-size:11px;font-weight:700}li{margin-bottom:8px}[hidden]{display:none}
+.seg{font-size:13px;line-height:1.4;margin:0 2px 10px}.seg strong{color:var(--mid)}
+.rio-av{margin-top:10px;background:var(--bg);border-radius:10px;padding:8px 10px;font-size:13px}.rio-av strong{color:var(--mid)}
+#hero h2{font-size:21px;line-height:1.2;margin:4px 0}.pill small{display:block;font-size:11px;font-weight:600}
+li{margin-bottom:8px}[hidden]{display:none}
+@media (max-width:340px){.g b{font-size:15px}.g div{padding:8px 5px}}
+:focus-visible{outline:3px solid var(--rio);outline-offset:2px}::selection{background:var(--rio);color:var(--card)}
+body{font-variant-numeric:tabular-nums}input[type=number]{min-height:44px}a{text-underline-offset:2px}
+.vacio .days,.vacio nav,.vacio section{display:none}#hero button{margin-top:10px;min-height:44px;padding:0 16px;border:2px solid var(--rio);border-radius:12px;background:var(--card);color:var(--rio);font-weight:600}
 </style></head><body>
-<header><div class="w"><h1>🏖️ Playas de Concepción</h1><div class="s" id="upd">Cargando datos…</div></div></header>
-<main>
-<div class="card aviso"><strong>⚠️ No indica si es seguro bañarse</strong>Solo estima cuánta playa queda según la altura del río, y muestra el clima. No mide corriente ni pozos. No es oficial: consultá a guardavidas, Prefectura (106) y el municipio.</div>
+<header><div class="w"><h1>🏖️ Playas de Concepción</h1><div class="s" id="upd"></div></div></header>
+<main class="vacio">
+<div class="card" id="hero" aria-live="polite">Cargando el pronóstico…</div>
+<p class="seg">⚠️ <strong>No indica si es seguro bañarse.</strong> No mide corriente ni pozos y no es oficial. Consultá a guardavidas o Prefectura (<a href="tel:106">106</a>).</p>
 <div class="days" id="days"></div>
-<div class="card" id="hero"></div>
-<div class="card aviso" id="crece" hidden></div>
-<div class="mu" style="margin:12px 0 6px">Elegí qué querés ver:</div>
-<nav id="nav" role="tablist"></nav>
+<nav id="nav" role="tablist" aria-label="Qué ver"></nav>
 <section id="t-playas"><div id="playas"></div></section>
 <section id="t-clima" hidden><div id="clima"></div></section>
 <section id="t-rio" hidden>
  <div class="card"><strong>Río en Concepción</strong><div class="mu">Línea: altura estimada en metros. Franja: rango probable. Tocá una fecha para verla.</div><div id="graf"></div><div class="alt" id="alturas"></div></div>
- <div class="card"><div class="row"><label for="rio">Probar otra altura para este día (m)</label><input id="rio" type="number" step="0.05"></div><div class="mu" id="rionota"></div></div>
+ <div class="card"><div class="row"><label for="rio">Probar otra altura para este día (m)</label><input id="rio" type="number" step="0.05" min="0" max="12" inputmode="decimal"></div><div class="mu" id="rionota"></div></div>
 </section>
 <section id="t-fuentes" hidden>
- <div class="card"><strong>Páginas oficiales</strong><ul>
+ <div class="card"><strong>Enlaces oficiales</strong><ul>
   <li><a href="https://contenidosweb.prefecturanaval.gob.ar/alturas/" target="_blank" rel="noopener">Prefectura Naval: alturas de los ríos</a></li>
   <li><a href="https://www.saltogrande.org/docs/hidrologia/Comunicado.pdf" target="_blank" rel="noopener">Salto Grande: parte del día</a></li>
   <li><a href="https://caru.org.uy/nuevositio/category/noticias/" target="_blank" rel="noopener">CARU: informes de crecida</a></li>
@@ -63,18 +66,23 @@ table{width:100%;border-collapse:collapse;font-size:13px;text-align:center}th,td
 const P=[
 {id:"isla",n:"Isla del Puerto",lim:5.3,lleno:2.5,open:true},
 {id:"cambacua",n:"Cambacuá",lim:5.0,lleno:2.4,open:true},
-{id:"itape",n:"Itapé",lim:4.3,lleno:2.0,open:false},
-{id:"pelay",n:"Banco Pelay",lim:3.7,lleno:1.8,open:false},
-{id:"vera",n:"Paso Vera",lim:3.7,lleno:1.8,open:false}];
-try{const s=JSON.parse(localStorage.getItem("playas")||"{}");P.forEach(p=>{if(p.id in s)p.open=s[p.id]})}catch(e){}
+{id:"itape",n:"Itapé",lim:4.3,lleno:2.0,est:true},
+{id:"pelay",n:"Banco Pelay",cerrada:"23/12"},
+{id:"vera",n:"Paso Vera",cerrada:"23/12"}];
 let D=null,sel=0,manual={},tab="playas";
 const $=i=>document.getElementById(i),clamp=v=>Math.max(0,Math.min(100,v)),m=v=>v.toFixed(2).replace(".",",");
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 function cielo(c){return c>=95?["⛈️","Tormentas"]:c>=80?["🌦️","Chaparrones"]:c>=51?["🌧️","Lluvia"]:c>=45?["🌫️","Niebla"]:c==3?["☁️","Nublado"]:c==2?["⛅","Parcialmente nublado"]:c==1?["🌤️","Mayormente despejado"]:["☀️","Despejado"]}
 function clima(d){let s=clamp((d.max-20)*10);s-=d.prob*0.6;if(d.rafaga>35)s-=(d.rafaga-35)*2;return Math.round(clamp(s))}
-function indice(p,d,h){if(!p.open||h>=p.lim)return 0;return Math.round(Math.min(10,(p.lim-h)/(p.lim-p.lleno)*10))}
+function indice(p,d,h){if(!p.lim||h>=p.lim)return 0;return Math.max(1,Math.round(Math.min(10,(p.lim-h)/(p.lim-p.lleno)*10)))}
 const cls=v=>v>=7?"ok":v>=4?"mid":"no";
-function veredicto(d,v){if(!v)return["no","No hay playa"];if(d.tormenta||clima(d)<40)return["no","Queda algo de playa, pero el clima no acompaña"];if(v>=7)return["ok","Mucha playa y buen clima"];if(v>=4)return["mid","Playa reducida"];return["mid","Queda muy poca playa"]}
+function veredicto(d,v,h,q){
+ if(!v)return["no",q+" no conviene","No queda playa."];
+ if(h>=5.3)return["no",q+" no conviene","El río está en alerta."];
+ if(d.tormenta||clima(d)<40)return["no",q+" no conviene","Queda algo de playa, pero el clima no acompaña."];
+ if(v<4)return["no",q+" no conviene","Queda muy poca playa."];
+ if(v<7)return["mid",q+": playa reducida","El clima acompaña."];
+ return["ok",q+" hay buena playa","El clima acompaña."]}
 const H=d=>manual[d.fecha]??d.rio;
 const mejor=d=>Math.max(...P.map(p=>indice(p,d,H(d))));
 const F=(f,o)=>new Date(f+"T12:00:00").toLocaleDateString("es-AR",o);
@@ -88,45 +96,60 @@ function grafico(){
  for(let v=min;v<=max+.01;v+=.5)s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-5}" y="${y(v)+4}" text-anchor="end">${v.toFixed(1).replace(".",",")} m</text>`;
  const hi=D.dias.map((d,i)=>x(i)+","+y(+d.hasta||+d.rio)),lo=D.dias.map((d,i)=>x(i)+","+y(+d.desde||+d.rio)).reverse();
  s+=`<polygon points="${hi.concat(lo).join(" ")}" fill="var(--rio)" opacity=".18"/>`;
- [[6.3,"--no","Evacuación"],[5.3,"--mid","Alerta"],[5,"--sand","Cambacuá sin playa"]].forEach(([v,c,t])=>s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(${c})" stroke-width="1.5" stroke-dasharray="5 4"/><text x="${v==5?W-R-2:L+4}" y="${v==5?y(v)+13:y(v)-4}" text-anchor="${v==5?"end":"start"}">${t} ${m(v)} m</text>`);
+ [[6.3,"--no","Evacuación"],[5.3,"--mid","Alerta"],[5,"--camba","Cambacuá sin playa"]].forEach(([v,c,t])=>s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(${c})" stroke-width="1.5" stroke-dasharray="5 4"/><text x="${v==5?W-R-2:L+4}" y="${v==5?y(v)+13:y(v)-4}" text-anchor="${v==5?"end":"start"}">${t} ${m(v)} m</text>`);
  s+=`<polyline points="${D.dias.map((d,i)=>x(i)+","+y(+d.rio)).join(" ")}" fill="none" stroke="var(--rio)" stroke-width="3"/>`;
  D.dias.forEach((d,i)=>{s+=`<circle cx="${x(i)}" cy="${y(+d.rio)}" r="${i==sel?6:3}" fill="var(--rio)"/><text transform="translate(${x(i)+4},${A+8}) rotate(-90)" text-anchor="end"${i==sel?' class="eje"':""}>${dm(d.fecha)}</text>`});
  s+=`<text x="${(L+W)/2}" y="297" text-anchor="middle" class="eje">Fecha (día/mes)</text>`;
  $("graf").innerHTML=s+"</svg>";
  $("alturas").replaceChildren(...D.dias.map((d,i)=>{const b=el("button",i==sel?"sel":null);b.append(el("span","mu",dm(d.fecha)),el("b",null,m(+d.rio)+" m"));b.onclick=()=>{sel=i;draw()};return b}))}
+function sinDatos(){
+ $("upd").textContent="";
+ const b=el("button",null,"Volver a probar");b.onclick=()=>location.reload();
+ $("hero").replaceChildren(el("strong",null,"No pudimos cargar el pronóstico"),el("div",null,"Revisá tu conexión y probá de nuevo."),b);
+ document.querySelector("main").classList.add("vacio")}
 function draw(){
- if(!D||!D.dias){$("upd").textContent="Todavía no hay datos cargados.";return}
- $("upd").textContent="Datos del "+D.actualizado+(D.auto?" · se actualiza solo":" · carga manual")+(D.iso&&Date.now()-Date.parse(D.iso)>864e5?" · ⚠️ datos de más de un día":"");
+ if(!D?.dias?.length){sinDatos();return}
+ document.querySelector("main").classList.remove("vacio");
+ const foco=document.activeElement?.closest?.("#days,#alturas")?.id,fi=foco?[...$(foco).children].indexOf(document.activeElement):-1;
+ const hoy=new Intl.DateTimeFormat("sv-SE",{timeZone:"America/Argentina/Buenos_Aires"}).format(new Date());
+ const vig=D.dias.filter(x=>x.fecha>=hoy);if(vig.length&&vig.length<D.dias.length){D.dias=vig;sel=0}
+ const hs=D.iso?Math.floor((Date.now()-Date.parse(D.iso))/36e5):null;
+ $("upd").textContent=(hs==null?"Datos del "+D.actualizado:hs<1?"Actualizado hace menos de 1 h":hs<48?"Actualizado hace "+hs+" h":"⚠️ Datos viejos, del "+D.actualizado)+(vig.length?"":" · ⚠️ no hay datos de hoy");
  sel=Math.min(sel,D.dias.length-1);const d=D.dias[sel],h=H(d),[ic,txt]=cielo(+d.codigo),v=mejor(d);
- $("days").replaceChildren(...D.dias.map((x,i)=>{const b=el("button","day");b.append(el("div","mu",corto(x.fecha)),el("div","ic",cielo(+x.codigo)[0]),el("div",null,Math.round(x.max)+"°"),el("div",cls(mejor(x)),"● "+mejor(x)+"/10"));b.setAttribute("aria-pressed",i==sel);b.onclick=()=>{sel=i;draw()};return b}));
+ $("days").replaceChildren(...D.dias.map((x,i)=>{const b=el("button","day");b.append(el("div","mu",corto(x.fecha)),el("div","ic",cielo(+x.codigo)[0]),el("div",null,Math.round(x.max)+"°"),el("div",cls(mejor(x)),"Playa "+mejor(x)+"/10"));b.setAttribute("aria-pressed",i==sel);b.onclick=()=>{sel=i;draw()};return b}));
  const r=el("div","row"),a=el("div"),g=el("div","g");
- a.append(el("div","mu",F(d.fecha,{weekday:"long",day:"numeric",month:"long"})),el("h2",veredicto(d,v)[0],veredicto(d,v)[1]),el("div",null,txt+" · "+Math.round(d.min)+"° a "+Math.round(d.max)+"°"));
+ const q=d.fecha==hoy?"Hoy":"El "+F(d.fecha,{weekday:"long"}),[c,tit,por]=veredicto(d,v,h,q);
+ a.append(el("div","mu",F(d.fecha,{weekday:"long",day:"numeric",month:"long"})+(d.fecha in manual?" · con altura de prueba":"")),el("h2",c,tit),el("div",null,por),el("div","mu",txt+" · "+Math.round(d.min)+"° a "+Math.round(d.max)+"°"));
  r.append(a,el("div","big",ic));
  g.append(dato("Río",m(h)+" m"),dato("Lluvia",d.prob+" %"),dato("Ráfagas",Math.round(d.rafaga)+" km/h"));
  $("hero").replaceChildren(r,g);
  const sig=D.dias[sel+1],sube=sig&&sig.rio-h>0.05,av=[];if(sube)av.push("El río viene creciendo");if(h>=5)av.push(h>=5.3?"Está en nivel de alerta (5,30 m) o más":"Está cerca del alerta (5,30 m)");
- $("crece").hidden=!av.length;$("crece").replaceChildren(el("strong",null,"🌊 Precaución con el río"),av.join(". ")+". Puede haber corriente fuerte.");
- $("playas").replaceChildren(...P.map(p=>{const v=indice(p,d,h),c=el("div","card"),r=el("div","row"),t=el("div");t.style.flex=1;
-  const why=!p.open?"Marcada como cerrada":h>=p.lim?"Tapada: sobran "+m(h-p.lim)+" m sobre el límite de "+m(p.lim):"Margen de río: "+m(p.lim-h)+" m";
+ if(av.length){const x=el("div","rio-av");x.append(el("strong",null,"🌊 Precaución: "),av.join(". ")+". Puede haber corriente fuerte.");$("hero").append(x)}
+ const sin=el("div","card");const cer=P.filter(p=>p.cerrada);sin.append(el("strong",null,"Cerradas oficialmente"),el("div",null,cer.map(p=>p.n).join(" y ")),el("div","mu","Dato al "+cer[0].cerrada+". Puede haber cambiado."));
+ $("playas").replaceChildren(...P.filter(p=>p.lim).map(p=>{const v=indice(p,d,h),c=el("div","card"),r=el("div","row"),t=el("div");t.style.flex=1;
+  const why=h>=p.lim?"Sin playa a esta altura del río":"Con "+m(p.lim-h)+" m más de río se queda sin playa"+(p.est?" (estimación sin confirmar)":"");
   const bar=el("div","bar "+cls(v)),i=el("i");i.style.width=v*10+"%";bar.append(i);
-  const l=el("label","mu"),k=el("input");k.type="checkbox";k.checked=p.open;k.onchange=()=>{p.open=k.checked;try{localStorage.setItem("playas",JSON.stringify(Object.fromEntries(P.map(q=>[q.id,q.open]))))}catch(e){}draw()};
-  l.append(k," Habilitada");t.append(el("strong",null,p.n),el("div","mu",why),bar,l);r.append(t,el("div","pill "+cls(v),v+"/10"));c.append(r);return c}));
+  const pill=el("div","pill "+cls(v),v+"/10");pill.append(el("small",null,"playa"));
+  t.append(el("strong",null,p.n),el("div","mu",why),bar);r.append(t,pill);c.append(r);return c}),sin);
  $("clima").replaceChildren(...D.dias.map((x,i)=>{const [ic,t]=cielo(+x.codigo),c=el("div","card"),r=el("div","row"),a=el("div");a.style.flex=1;
   a.append(el("strong",null,F(x.fecha,{weekday:"long",day:"numeric",month:"short"})),el("div",null,t),el("div","mu","Lluvia "+x.prob+" % ("+Math.round(x.mm)+" mm) · ráfagas "+Math.round(x.rafaga)+" km/h · UV "+Math.round(x.uv)));
   const temp=el("div");temp.style.textAlign="right";temp.append(el("strong",null,Math.round(x.max)+"°"),el("div","mu",Math.round(x.min)+"°"));
   r.append(el("div","ic",ic),a,temp);c.append(r);return c}));
  grafico();
+ if(fi>=0)$(foco).children[Math.min(fi,$(foco).children.length-1)]?.focus({preventScroll:true});
  if(document.activeElement!==$("rio"))$("rio").value=h.toFixed(2);
  $("rionota").textContent=d.fecha in manual?"Valor puesto por vos.":d.nota+(sel>7?" A más de una semana es solo orientativo.":"");
 }
-const TABS={playas:"Playas",clima:"Clima",rio:"Río",fuentes:"Páginas"};
-function ir(k){tab=TABS[k]?k:"playas";for(const n in TABS){$("t-"+n).hidden=n!=tab;$("b-"+n).setAttribute("aria-selected",n==tab)}}
-for(const k in TABS){const b=el("button",null,TABS[k]);b.prepend(el("span",null,{playas:"🏖️",clima:"🌦️",rio:"🌊",fuentes:"🔗"}[k]));b.id="b-"+k;b.setAttribute("role","tab");b.onclick=()=>{ir(k);history.replaceState(null,"","#"+k)};$("nav").append(b)}
+const TABS={playas:"Playas",clima:"Clima",rio:"Río",fuentes:"Enlaces"};
+function ir(k){tab=TABS[k]?k:"playas";for(const n in TABS){$("t-"+n).hidden=n!=tab;$("b-"+n).setAttribute("aria-selected",n==tab);$("b-"+n).tabIndex=n==tab?0:-1}}
+$("nav").onkeydown=e=>{const k=Object.keys(TABS),i=k.indexOf(tab),j={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:k.length-1}[e.key];if(j==null)return;e.preventDefault();const n=k[(j+k.length)%k.length];ir(n);history.replaceState(null,"","#"+n);$("b-"+n).focus()};
+for(const k in TABS){const b=el("button",null,TABS[k]);b.prepend(el("span",null,{playas:"🏖️",clima:"🌦️",rio:"🌊",fuentes:"🔗"}[k]));b.id="b-"+k;b.setAttribute("role","tab");b.setAttribute("aria-controls","t-"+k);$("t-"+k).setAttribute("role","tabpanel");$("t-"+k).setAttribute("aria-labelledby",b.id);b.onclick=()=>{ir(k);history.replaceState(null,"","#"+k)};$("nav").append(b)}
 ir(location.hash.slice(1));addEventListener("hashchange",()=>ir(location.hash.slice(1)));
-$("rio").oninput=e=>{const v=parseFloat(e.target.value);if(D&&isFinite(v)){manual[D.dias[sel].fecha]=v;draw()}};
-document.addEventListener("visibilitychange",async()=>{if(document.hidden||!D?.auto)return;try{const j=await(await fetch("data.json",{cache:"no-store"})).json();if(j.dias){D=j;draw()}}catch(e){}});
+$("rio").oninput=e=>{const v=parseFloat(e.target.value);if(D&&v>=0&&v<=12){manual[D.dias[sel].fecha]=v;draw()}};
+function poner(j){const f=D?.dias?.[sel]?.fecha;D=j;sel=Math.max(0,j.dias.findIndex(x=>x.fecha==f));draw()}
+document.addEventListener("visibilitychange",async()=>{if(document.hidden||!D)return;if(D.auto)try{const j=await(await fetch("data.json",{cache:"no-store"})).json();if(j.dias?.length){poner(j);return}}catch(e){}draw()});
 (async()=>{try{const x=await fetch("data.json",{cache:"no-store"});if(x.ok){const j=await x.json();if(j.dias){D=j;draw();return}}}catch(e){}
- const t=setTimeout(draw,10000);const db=await window.claude?.use("db");
- if(!db){$("upd").textContent="No se pudieron leer los datos en esta vista.";return}
- db.doc("estado/actual").onSnapshot(s=>{clearTimeout(t);D=s.exists?s.data():null;draw()},()=>{$("upd").textContent="Error al leer los datos."})})();
+ const t=setTimeout(draw,10000);const db=await window.claude?.use("db").catch(()=>null);
+ if(!db){clearTimeout(t);sinDatos();return}
+ db.doc("estado/actual").onSnapshot(s=>{clearTimeout(t);D=s.exists?s.data():null;draw()},()=>{clearTimeout(t);sinDatos()})})();
 </script></body></html>

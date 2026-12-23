@@ -22,7 +22,10 @@ export async function generar(){
  const t0=ultima.fecha;
  for(const k in EST)for(let i=2;i>=0;i--){const f=add(t0,-i);if(S[k][f]==null)for(let n=1;n<=3;n++){const v=S[k][add(f,-n)];if(v!=null){S[k][f]=v;break}}}
  const pts=Object.values(ZONAS).flat(),la=pts.map(p=>p[0]).join(),lo=pts.map(p=>p[1]).join();
- const hist=await json(`https://archive-api.open-meteo.com/v1/archive?latitude=${la}&longitude=${lo}&start_date=2012-01-01&end_date=${add(hoy,-7)}&daily=precipitation_sum&timezone=${TZ}`);
+ // El historial de lluvia pesa mucho en la cuota de Open-Meteo: se guarda y se baja una vez por semana
+ const fs=typeof process!="undefined"?await import("node:fs"):null;
+ let hist;try{hist=JSON.parse(fs.readFileSync("hist.json","utf8"))}catch(e){}
+ if(!hist){hist=await json(`https://archive-api.open-meteo.com/v1/archive?latitude=${la}&longitude=${lo}&start_date=2012-01-01&end_date=${add(hoy,-7)}&daily=precipitation_sum&timezone=${TZ}`);fs?.writeFileSync("hist.json",JSON.stringify(hist))}
  const prev=await json(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&daily=precipitation_sum&past_days=14&forecast_days=16&timezone=${TZ}`);
  const R=pts.map((_,i)=>{const m={};for(const src of [hist[i],prev[i]])src.daily.time.forEach((d,n)=>{const v=src.daily.precipitation_sum[n];if(v!=null&&(src===hist[i]||!(d in m)))m[d]=v});return m});
  const idx={};let k=0;for(const z in ZONAS)idx[z]=ZONAS[z].map(()=>k++);
