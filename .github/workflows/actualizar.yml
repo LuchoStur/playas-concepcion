@@ -4,10 +4,7 @@ on:
   push:
     branches: [main]
   schedule:
-    # Horas UTC (Argentina = UTC-3)
-    - cron: "7 10,22 * * 1-4"   # lun a jue: 07:07 y 19:07
-    - cron: "7 10,18 * * 5,6,0" # vie a dom: 07:07 y 15:07
-    - cron: "7 2 * * 6,0,1"     # vie a dom: 23:07
+    - cron: "17 */3 * * *" # cada 3 horas
 permissions:
   contents: read
   pages: write
@@ -24,6 +21,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - run: echo "SEMANA=$(date -u +%G-%V)" >> "$GITHUB_ENV"
+      - uses: actions/cache@v4
+        with:
+          path: hist.json
+          key: hist-${{ env.SEMANA }}
       - run: node actualizar.mjs
       - run: mkdir _site && cp index.html data.json manifest.webmanifest _site/
       - uses: actions/upload-pages-artifact@v3
